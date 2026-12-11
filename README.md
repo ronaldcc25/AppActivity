@@ -1,11 +1,5 @@
 # Informe: Taller práctico — Layouts en Android Studio
 
-- **Estudiante:** ronaldcc25
-- **Carrera:** Computación — UTPL
-- **Fecha:** 11 de diciembre de 2026
-- **Entorno:** Android Studio (plantilla Empty Views Activity / Kotlin)
-- **Repositorio de GitHub:** https://github.com/ronaldcc25/AppActivity
-
 ---
 
 ## 1. Objetivo
@@ -19,15 +13,23 @@ Investigar y aplicar los principales tipos de layouts de Android Studio (`Linear
 ### Pantalla principal (`MainActivity`)
 Se reutilizó el proyecto desarrollado en clases conservando el título, las imágenes y la botonera principal, ampliándola a cinco botones enlazados mediante `Intent` hacia cada actividad del taller.
 
+<img width="391" height="877" alt="image" src="https://github.com/user-attachments/assets/8640099f-73a6-46ce-9e26-e6de98af7b49" />
+
 ### Ejercicio 1: `LinearLayout` — Tarjeta de perfil (`ejercicio1.xml`)
 Se construyó una tarjeta de perfil vertical con foto, nombre, carrera, una fila horizontal de tres botones (**Seguir**, **Mensaje** y **Compartir**) y un `TextView` de biografía limitado a tres líneas mediante `android:maxLines="3"`.
 
-- **Análisis (`layout_weight = 2` en el segundo botón):** El botón **Mensaje** pasa a ocupar el doble de ancho que **Seguir** y **Compartir** (ambos con peso `1`). Esto sucede porque, al usar `layout_width="0dp"`, `LinearLayout` distribuye todo el ancho disponible de manera proporcional a la suma total de pesos (`1 + 2 + 1 = 4`): **Seguir** ocupa `1/4`, **Mensaje** `2/4` (50%) y **Compartir** `1/4`.
+- **Análisis (`layout_weight = 2` en el segundo botón):** El botón **Mensaje** pasa a ocupar el doble de ancho que **Seguir** y **Compartir** (ambos con peso `1`). Esto sucede porque, al usar `layout_width="0dp"`, `LinearLayout` distribuye todo el ancho disponible de manera proporcional a la suma total de pesos
+
+<img width="392" height="881" alt="image" src="https://github.com/user-attachments/assets/7d6dc1a2-7d45-4fa6-8438-fbc00fcb1698" />
+
 
 ### Ejercicio 2: `RelativeLayout` — Tarjeta de noticia (`ejercicio2.xml`)
 Se creó una tarjeta con imagen a la izquierda (`@+id/imgNoticia`), título, fecha y nombre del autor ubicados a su derecha, y el botón **Leer más** alineado al borde inferior de la imagen usando `android:layout_alignBottom="@id/imgNoticia"` y `android:layout_alignParentEnd="true"`.
 
-- **Reflexión (eliminar el `id` de la imagen):** Si se elimina `@+id/imgNoticia`, el proyecto no compila mientras otras vistas lo referencien en `layout_toEndOf` o `layout_alignBottom`. Si además se quitan esas referencias, todas las vistas pierden su punto de anclaje relativo y se apilan en la esquina superior izquierda del contenedor, porque `RelativeLayout` depende de los identificadores para ubicar los elementos entre sí.
+- **Eliminar el `id` de la imagen ¿Qué pasaría?¿Por qué las demás vistas dejarían de posicionarse bien?:** Si se elimina `@+id/imgNoticia`, el proyecto no compila mientras otras vistas lo referencien en `layout_toEndOf` o `layout_alignBottom`. Si además se quitan esas referencias, todas las vistas pierden su punto de anclaje relativo y se apilan en la esquina superior izquierda del contenedor, porque `RelativeLayout` depende de los identificadores para ubicar los elementos entre sí.
+
+<img width="391" height="881" alt="image" src="https://github.com/user-attachments/assets/37fa82f0-68dc-462c-9a3c-1785d0f6515e" />
+
 
 ### Ejercicio 3: `ConstraintLayout` — Pantalla de login (`ejercicio3.xml`)
 Se diseñó una pantalla de inicio de sesión con título, campos de correo y contraseña (`0dp` / *match constraint*), casilla `CheckBox` **Recordarme**, una `Guideline` vertical al 50% para colocar los botones **Ingresar** y **Cancelar** lado a lado, y el enlace de registro.
@@ -35,13 +37,22 @@ Se diseñó una pantalla de inicio de sesión con título, campos de correo y co
 - **Orientación horizontal:** Con márgenes grandes el contenido inferior podía quedar cortado al rotar el dispositivo. Al reducir los márgenes superiores y envolver el `ConstraintLayout` en un `ScrollView` (`fillViewport="true"`), la pantalla se mantiene totalmente visible y usable en horizontal.
 - **Eliminar una restricción horizontal:** Al quitar una restricción horizontal de una vista, el editor muestra una advertencia de restricción faltante y en el emulador la vista se desplaza por defecto al borde izquierdo (`x = 0`). Si tenía `layout_width="0dp"`, al perder uno de sus dos extremos deja de expandirse correctamente.
 
+<img width="1600" height="719" alt="image" src="https://github.com/user-attachments/assets/15c0f84d-e0ea-4e1d-8545-12661802fa42" />
+
+
 ### Ejercicio 4: `FrameLayout` — Ícono con insignia y banner (`ejercicio4.xml`)
 Se implementó un ícono con una insignia de notificación (`"3"`) ubicada en la esquina inferior derecha (`android:layout_gravity="bottom|end"`), junto a un segundo ejemplo tipo banner con una imagen de fondo y un texto centrado encima (`android:layout_gravity="center"`).
 
 - **Cambio de orden de vistas en el XML:** Siempre queda al frente la vista declarada al final del archivo XML. `FrameLayout` dibuja sus vistas hijas en orden secuencial: la primera se dibuja al fondo y las siguientes se superponen encima. Por ello, si `ImageView` va después del `TextView`, la imagen oculta la insignia.
 
+<img width="390" height="880" alt="image" src="https://github.com/user-attachments/assets/f765bcde-6fed-4bf8-9cea-cd261f4e749d" />
+
+
 ### Ejercicio 5: `GridLayout` — Calculadora básica (`ejercicio5.xml`)
 Se implementó una pantalla superior (`TextView` alineado a la derecha con `textSize="40sp"`) sobre un `GridLayout` de 4 columnas (`columnCount="4"`) con los botones del `0` al `9`, punto decimal, `C`, `=`, `+`, `-`, `×` y `÷`, asignando dos columnas (`layout_columnSpan="2"` y `layout_columnWeight="2"`) a los botones `0`, `C` y `=`.
+
+<img width="392" height="877" alt="image" src="https://github.com/user-attachments/assets/051881b5-5152-40cd-a1fd-d7c5d6828e20" />
+
 
 ---
 
