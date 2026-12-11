@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AppActivity</string>
+    <string name="hello_world">Hello world!</string>
+    <string name="ANDROID_APP">Android App</string>
+</resources>
